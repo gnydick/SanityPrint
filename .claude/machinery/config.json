@@ -14,5 +14,6 @@
     "deps": "deps/",
     "package": "package/"
   },
-  "worktree": "always"
+  "worktree": "always",
+  "comparisonAgent": "there is no comparison agent for this project"
 }
