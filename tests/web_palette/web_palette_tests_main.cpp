@@ -64,3 +64,24 @@ TEST_CASE("every web bundle's switched-on toggle uses the SanityPrint accent", "
     // Positive control: the scan reached the Send Print page's toggle colour.
     REQUIRE(send_page_settings > 0);
 }
+
+TEST_CASE("the Send Print page has none of the Creality greens the owner ruled blue", "[web_palette]")
+{
+    // Gabe, 2026-12-11 (#31): "make it blue" for each of these greens on the
+    // Send Print page: checked radio button, disabled Start button, status
+    // text, filament select box, send tips, link colour.
+    const std::vector<std::string> ruled_greens = {"#30e730", "#8ae0ac", "#18c159", "#32be70", "#309a57", "#00bd7e"};
+    int send_page_bundles = 0;
+    for (const sfs::path &bundle : web_bundles()) {
+        if (bundle.parent_path().parent_path().filename() != "sendToPrinterPage")
+            continue;
+        ++send_page_bundles;
+        const std::string text = lower(read_file(bundle));
+        for (const std::string &green : ruled_greens) {
+            INFO(bundle.generic_string() << " still holds " << green);
+            CHECK(text.find(green) == std::string::npos);
+        }
+    }
+    // Positive control: the scan reached the Send Print page's bundles.
+    REQUIRE(send_page_bundles > 0);
+}
