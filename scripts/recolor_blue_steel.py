@@ -18,7 +18,8 @@ from text_io import read_exact, write_exact
 
 REPO = pathlib.Path(__file__).parent.parent
 
-SKIP_DIRS = {".git", "scripts"}
+# tests/web_palette names the greens it forbids; recoloring it would blind the test.
+SKIP_DIRS = {".git", "scripts", "tests/web_palette"}
 SKIP_SUFFIXES = {".png", ".ico", ".icns", ".jpg", ".jpeg", ".gif",
                  ".ttf", ".otf", ".woff", ".woff2", ".dll", ".lib",
                  ".exe", ".obj", ".pdb", ".mo"}
@@ -55,6 +56,29 @@ REPLACEMENTS = [
     ("#009688",         "#2e86c1"),   # already covered above, harmless
     ("#26a69a",         "#5dade2"),
     ("#00897b",         "#1a6fa3"),
+
+    # --- Element Plus toggle on-colour in the web bundles (#29) ---
+    ("--el-switch-on-color: #057933", "--el-switch-on-color: #3498db"),
+
+    # --- Send Print and device page greens, ruled blue by Gabe (#31, #33) ---
+    ("#30e730",         "#3498db"),   # checked radio button and dot
+    ("#8ae0ac",         "#81bfe9"),   # disabled Start button tint
+    ("#18c159",         "#3498db"),   # status text
+    ("#18C159",         "#3498DB"),
+    ("#32be70",         "#3498db"),   # filament select box
+    ("#309a57",         "#2e86c1"),   # send tips text
+    ("#00bd7e",         "#3498db"),   # link colour
+    # CSS colour name green in the same pages
+    ("font-size:20px;color:green}",
+     "font-size:20px;color:#3498db}"),
+    (".el-radio__inner{border-color:green;background-color:green}",
+     ".el-radio__inner{border-color:#3498db;background-color:#3498db}"),
+    (".el-radio__label{color:green}",
+     ".el-radio__label{color:#3498db}"),
+    ("{border-color:green;background-color:#f5f8f5",
+     "{border-color:#3498db;background-color:#f5f8f5"),
+    ("border-radius:50%;background-color:green}",
+     "border-radius:50%;background-color:#3498db}"),
 
     # --- wxColour / RGB tuples (C++) ---
     # These must be matched exactly including spacing as they appear in source.
