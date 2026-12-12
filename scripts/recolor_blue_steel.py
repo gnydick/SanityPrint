@@ -53,6 +53,9 @@ REPLACEMENTS = [
     ("#26a69a",         "#5dade2"),
     ("#00897b",         "#1a6fa3"),
 
+    # --- Element Plus toggle on-colour in the web bundles (#29) ---
+    ("--el-switch-on-color: #057933", "--el-switch-on-color: #3498db"),
+
     # --- wxColour / RGB tuples (C++) ---
     # These must be matched exactly including spacing as they appear in source.
     ("wxColour(0, 150, 136)",          "wxColour(46, 134, 193)"),
