@@ -15,7 +15,8 @@ import argparse, pathlib, sys
 
 REPO = pathlib.Path(__file__).parent.parent
 
-SKIP_DIRS = {".git", "scripts"}
+# tests/web_palette names the greens it forbids; recoloring it would blind the test.
+SKIP_DIRS = {".git", "scripts", "tests/web_palette"}
 SKIP_SUFFIXES = {".png", ".ico", ".icns", ".jpg", ".jpeg", ".gif",
                  ".ttf", ".otf", ".woff", ".woff2", ".dll", ".lib",
                  ".exe", ".obj", ".pdb", ".mo"}
