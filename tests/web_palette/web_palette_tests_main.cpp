@@ -104,3 +104,25 @@ TEST_CASE("the device page has none of the Creality greens the owner ruled blue"
     // Positive control: the scan reached the device page's bundles.
     REQUIRE(device_page_bundles > 0);
 }
+
+TEST_CASE("the Send Print and device pages style nothing with the CSS colour name green", "[web_palette]")
+{
+    // Gabe, 2026-12-11 (#31, #33): "make it blue". The plate selector, the
+    // device page's arrow and its checked radio used the named colour.
+    const std::regex named_green(R"([;{\s](?:color|border-color|background-color|background|fill|stroke)\s*:\s*green\b)");
+    int pages_scanned = 0;
+    for (const sfs::path &bundle : web_bundles()) {
+        const sfs::path page = bundle.parent_path().parent_path().filename();
+        if (page != "sendToPrinterPage" && page != "deviceMgr")
+            continue;
+        ++pages_scanned;
+        const std::string text = lower(read_file(bundle));
+        for (std::sregex_iterator it(text.begin(), text.end(), named_green), end; it != end; ++it) {
+            INFO(bundle.generic_string() << " has " << it->str());
+            CHECK(false);
+        }
+    }
+    // Positive control: the regex matches the form the bundles used.
+    REQUIRE(std::regex_search(std::string("x{border-color:green;"), named_green));
+    REQUIRE(pages_scanned > 0);
+}

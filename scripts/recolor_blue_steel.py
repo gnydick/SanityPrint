@@ -65,6 +65,17 @@ REPLACEMENTS = [
     ("#32be70",         "#3498db"),   # filament select box
     ("#309a57",         "#2e86c1"),   # send tips text
     ("#00bd7e",         "#3498db"),   # link colour
+    # CSS colour name green in the same pages
+    ("font-size:20px;color:green}",
+     "font-size:20px;color:#3498db}"),
+    (".el-radio__inner{border-color:green;background-color:green}",
+     ".el-radio__inner{border-color:#3498db;background-color:#3498db}"),
+    (".el-radio__label{color:green}",
+     ".el-radio__label{color:#3498db}"),
+    ("{border-color:green;background-color:#f5f8f5",
+     "{border-color:#3498db;background-color:#f5f8f5"),
+    ("border-radius:50%;background-color:green}",
+     "border-radius:50%;background-color:#3498db}"),
 
     # --- wxColour / RGB tuples (C++) ---
     # These must be matched exactly including spacing as they appear in source.
