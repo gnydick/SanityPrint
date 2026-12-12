@@ -56,6 +56,15 @@ REPLACEMENTS = [
     # --- Element Plus toggle on-colour in the web bundles (#29) ---
     ("--el-switch-on-color: #057933", "--el-switch-on-color: #3498db"),
 
+    # --- Send Print and device page greens, ruled blue by Gabe (#31, #33) ---
+    ("#30e730",         "#3498db"),   # checked radio button and dot
+    ("#8ae0ac",         "#81bfe9"),   # disabled Start button tint
+    ("#18c159",         "#3498db"),   # status text
+    ("#18C159",         "#3498DB"),
+    ("#32be70",         "#3498db"),   # filament select box
+    ("#309a57",         "#2e86c1"),   # send tips text
+    ("#00bd7e",         "#3498db"),   # link colour
+
     # --- wxColour / RGB tuples (C++) ---
     # These must be matched exactly including spacing as they appear in source.
     ("wxColour(0, 150, 136)",          "wxColour(46, 134, 193)"),
